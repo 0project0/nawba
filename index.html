@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نَوبة — قهوة من عالم آخر</title>
+<meta name="description" content="نَوبة، قهوة عربية مختصة محمّصة بحرفية. في كل فنجان حكاية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=El+Messiri:wght@400;500;600;700&family=Amiri:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --espresso:#2B1810;
+  --roast:#5C3A21;
+  --roast-soft:#7a5535;
+  --gold:#C9954A;
+  --gold-bright:#D4A256;
+  --gold-glow:rgba(212,162,86,.45);
+  --cream:#F0E6D2;
+  --cream-dim:#cdbfa6;
+  --bg-deep:#1a0f0a;
+  --line-gold:linear-gradient(90deg,transparent,var(--gold),transparent);
+  --shadow-warm:0 30px 80px -20px rgba(0,0,0,.75);
+  --ease:cubic-bezier(.19,1,.22,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Tajawal',sans-serif;
+  background:var(--bg-deep);
+  color:var(--cream);
+  overflow-x:hidden;
+  line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.kufi{font-family:'El Messiri',serif;font-weight:700;letter-spacing:0}
+.amiri{font-family:'Amiri',serif}
+::selection{background:var(--gold);color:var(--espresso)}
+
+/* ===== نسيج حبيبي سينمائي + vignette عام ===== */
+.grain{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vignette{position:fixed;inset:0;z-index:3;pointer-events:none;
+  box-shadow:inset 0 0 240px 60px rgba(10,5,3,.85)}
+/* فاصل سينمائي بين الأقسام */
+.sec-sep{height:1px;max-width:1200px;margin:0 auto;background:var(--line-gold);opacity:.35;position:relative;z-index:2}
+.sec-sep::after{content:'❖';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  background:var(--bg-deep);color:var(--gold);padding:0 16px;font-size:.9rem}
+
+/* ===== خلفية الجزيئات والبخار العام ===== */
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none}
+.bg-glow{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(900px 700px at 80% -10%,rgba(201,149,74,.16),transparent 60%),
+    radial-gradient(700px 600px at 10% 110%,rgba(92,58,33,.4),transparent 60%);
+}
+
+/* ===== تخطيط عام ===== */
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+section{position:relative;z-index:2}
+.eyebrow{
+  font-family:'El Messiri',serif;color:var(--gold-bright);font-weight:500;
+  font-size:.85rem;letter-spacing:4px;
+  display:inline-flex;align-items:center;gap:14px;margin-bottom:18px;
+}
+.eyebrow::before,.eyebrow::after{content:'';width:34px;height:1px;background:var(--gold)}
+.divider{height:1px;background:var(--line-gold);max-width:340px;margin:0 auto;opacity:.6}
+
+/* ===== الهيدر ===== */
+header{position:fixed;top:0;inset-inline:0;z-index:50;transition:.5s var(--ease);
+  padding:22px 0;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(26,15,10,.82);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(201,149,74,.18);padding:14px 0}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'El Messiri';font-size:1.7rem;font-weight:700;color:var(--cream);
+  display:flex;align-items:center;gap:10px}
+.logo .dot{width:9px;height:9px;border-radius:50%;background:var(--gold-bright);
+  box-shadow:0 0 14px var(--gold-bright)}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{color:var(--cream-dim);text-decoration:none;font-size:.95rem;
+  position:relative;transition:.3s}
+.nav-links a::after{content:'';position:absolute;bottom:-6px;right:0;width:0;height:1px;
+  background:var(--gold);transition:.4s var(--ease)}
+.nav-links a:hover{color:var(--cream)}
+.nav-links a:hover::after{width:100%}
+.menu-btn{display:none;background:none;border:none;color:var(--cream);font-size:1.6rem;cursor:pointer}
+
+/* ===== الأزرار ===== */
+.btn{
+  font-family:'Tajawal';font-weight:700;font-size:1rem;cursor:pointer;
+  padding:16px 38px;border-radius:50px;border:none;position:relative;
+  transition:.4s var(--ease);text-decoration:none;display:inline-block;overflow:hidden;
+}
+.btn-gold{background:linear-gradient(135deg,#e7c184,var(--gold-bright) 45%,var(--gold));color:#241008;
+  box-shadow:0 10px 30px -8px var(--gold-glow),inset 0 1px 0 rgba(255,255,255,.4);
+  letter-spacing:.5px}
+.btn-gold::before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,
+  transparent,rgba(255,255,255,.55),transparent);transform:translateX(120%);transition:.6s}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 18px 44px -8px var(--gold-glow)}
+.btn-gold:hover::before{transform:translateX(-120%)}
+.btn-ghost{background:transparent;color:var(--cream);border:1px solid rgba(201,149,74,.5)}
+.btn-ghost:hover{background:rgba(201,149,74,.12);border-color:var(--gold);transform:translateY(-3px)}
+
+/* ===== Hero ===== */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;
+  background:radial-gradient(1000px 800px at 70% 30%,rgba(92,58,33,.55),transparent 55%),
+  linear-gradient(180deg,#1a0f0a,#241208 70%,#1a0f0a)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;width:100%}
+.hero h1{font-size:clamp(2.6rem,6vw,5rem);line-height:1.15;color:var(--cream);margin:10px 0 24px}
+.hero h1 .gold{color:transparent;background:linear-gradient(120deg,var(--gold-bright),#f1d9a8,var(--gold));
+  -webkit-background-clip:text;background-clip:text}
+.hero h1 .word{display:inline-block;opacity:0;transform:translateY(30px);
+  animation:wordUp .9s var(--ease) forwards}
+@keyframes wordUp{to{opacity:1;transform:translateY(0)}}
+.hero p.lead{font-size:1.2rem;color:var(--cream-dim);max-width:520px;margin-bottom:36px;
+  font-family:'Amiri';font-style:italic;opacity:0;animation:fadeIn 1s var(--ease) .9s forwards}
+@keyframes fadeIn{to{opacity:1}}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:fadeIn 1s var(--ease) 1.2s forwards}
+.hero-meta{display:flex;gap:30px;margin-top:42px;opacity:0;animation:fadeIn 1s var(--ease) 1.4s forwards}
+.hero-meta .m{display:flex;flex-direction:column;gap:2px}
+.hero-meta .m b{font-family:'El Messiri';font-size:1.7rem;color:var(--gold-bright);font-weight:700}
+.hero-meta .m small{color:var(--cream-dim);font-size:.82rem;letter-spacing:1px}
+.hero-meta .sepv{width:1px;background:rgba(201,149,74,.25)}
+
+/* صورة الفنجان العائمة + البخار */
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:center}
+.cup-glow{position:absolute;width:440px;height:440px;border-radius:50%;
+  background:radial-gradient(circle,rgba(212,162,86,.38),transparent 65%);
+  filter:blur(24px);animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12);opacity:.8}}
+.cup-ring{position:absolute;width:min(430px,86vw);aspect-ratio:1;border-radius:50%;
+  border:1px dashed rgba(201,149,74,.35);animation:spin 40s linear infinite}
+.cup-ring::before{content:'';position:absolute;inset:18px;border-radius:50%;
+  border:1px solid rgba(201,149,74,.12)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cup-img{position:relative;width:min(380px,80vw);border-radius:24px;
+  box-shadow:var(--shadow-warm),0 0 0 1px rgba(201,149,74,.3);
+  animation:float 6s ease-in-out infinite;z-index:2}
+@keyframes float{50%{transform:translateY(-22px)}}
+/* شارة عائمة على الصورة */
+.cup-badge{position:absolute;z-index:4;background:rgba(20,11,7,.85);backdrop-filter:blur(10px);
+  border:1px solid rgba(201,149,74,.4);border-radius:16px;padding:12px 18px;
+  display:flex;align-items:center;gap:10px;box-shadow:var(--shadow-warm);
+  animation:float 6s ease-in-out infinite}
+.cup-badge.b1{top:8%;right:-4%;animation-delay:.6s}
+.cup-badge.b2{bottom:10%;left:-6%;animation-delay:1.4s}
+.cup-badge .ic{font-size:1.3rem}
+.cup-badge b{font-family:'El Messiri';color:var(--cream);font-size:.95rem;display:block}
+.cup-badge small{color:var(--gold-bright);font-size:.75rem}
+/* مؤشر التمرير */
+.scroll-cue{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:5;
+  display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--cream-dim);
+  opacity:0;animation:fadeIn 1s var(--ease) 1.8s forwards}
+.scroll-cue .mouse{width:24px;height:38px;border:1.5px solid rgba(201,149,74,.5);border-radius:14px;
+  display:flex;justify-content:center;padding-top:6px}
+.scroll-cue .mouse i{width:3px;height:7px;background:var(--gold-bright);border-radius:3px;
+  animation:scrolldot 1.6s ease-in-out infinite}
+@keyframes scrolldot{0%,100%{transform:translateY(0);opacity:1}60%{transform:translateY(8px);opacity:.2}}
+.scroll-cue small{font-size:.72rem;letter-spacing:3px}
+.steam{position:absolute;top:-30px;left:50%;width:100%;height:160px;pointer-events:none;z-index:3}
+.steam span{position:absolute;bottom:0;width:14px;height:14px;border-radius:50%;
+  background:rgba(240,230,210,.5);filter:blur(6px);
+  animation:rise 4s ease-in infinite}
+@keyframes rise{
+  0%{transform:translateY(0) scale(1);opacity:0}
+  20%{opacity:.6}
+  100%{transform:translateY(-150px) translateX(20px) scale(2.4);opacity:0}
+}
+
+/* ===== شريط الثقة المتحرك ===== */
+.marquee{background:linear-gradient(90deg,#221309,#2b1810,#221309);
+  border-block:1px solid rgba(201,149,74,.18);padding:18px 0;overflow:hidden;position:relative;z-index:2}
+.marquee-track{display:flex;gap:60px;width:max-content;animation:marq 28s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{font-family:'El Messiri';color:var(--cream-dim);font-size:1.05rem;
+  display:flex;align-items:center;gap:14px;white-space:nowrap}
+.marquee-track span::before{content:'❖';color:var(--gold)}
+@keyframes marq{to{transform:translateX(50%)}}
+
+/* ===== انتقالات الظهور ===== */
+.reveal{opacity:0;transform:translateY(50px);transition:1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+
+/* ===== القصة ===== */
+.story{padding:120px 0;background:linear-gradient(180deg,#1a0f0a,#20120b)}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.story h2{font-size:clamp(2rem,4vw,3rem);color:var(--cream);margin-bottom:24px;line-height:1.3}
+.story p{color:var(--cream-dim);font-size:1.1rem;margin-bottom:20px;font-family:'Amiri'}
+.story-img{position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-warm);
+  border:1px solid rgba(201,149,74,.2)}
+.story-img img{width:100%;display:block;transition:1.6s var(--ease)}
+.story-img:hover img{transform:scale(1.06)}
+.story-img::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 40%,rgba(26,15,10,.6))}
+
+/* ===== عناوين الأقسام ===== */
+.sec-head{text-align:center;max-width:680px;margin:0 auto 70px;position:relative}
+.sec-head h2{font-size:clamp(2rem,4.5vw,3.2rem);color:var(--cream);margin:6px 0 18px;position:relative;display:inline-block}
+.sec-head h2::after{content:'';display:block;width:60px;height:2px;margin:18px auto 0;
+  background:var(--line-gold)}
+.sec-head p{color:var(--cream-dim);font-size:1.1rem}
+
+/* ===== النكهات ===== */
+.flavors{padding:120px 0;background:#1a0f0a}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.card{background:linear-gradient(160deg,#291710,#1d110a);border:1px solid rgba(201,149,74,.18);
+  border-radius:22px;overflow:hidden;transition:.6s var(--ease);position:relative}
+.card::before{content:'';position:absolute;inset:0;border-radius:22px;padding:1px;
+  background:linear-gradient(160deg,var(--gold),transparent 40%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:.6s}
+.card:hover{transform:translateY(-12px);box-shadow:var(--shadow-warm)}
+.card:hover::before{opacity:1}
+.card-img{height:230px;overflow:hidden;position:relative}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:1.4s var(--ease)}
+.card:hover .card-img img{transform:scale(1.12)}
+.card-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(29,17,10,.9))}
+.card-num{position:absolute;top:18px;right:18px;z-index:3;width:42px;height:42px;border-radius:50%;
+  background:rgba(20,11,7,.75);backdrop-filter:blur(8px);border:1px solid rgba(201,149,74,.4);
+  display:grid;place-items:center;font-family:'El Messiri';color:var(--gold-bright);font-weight:700}
+.card-body{padding:30px 28px 34px;position:relative;z-index:2}
+.card-body h3{font-size:1.5rem;color:var(--gold-bright);margin-bottom:12px}
+.card-body p{color:var(--cream-dim);font-size:1rem;font-family:'Amiri';margin-bottom:18px;min-height:84px}
+.card-foot{display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid rgba(201,149,74,.2);padding-top:16px}
+.card-tag{font-size:.78rem;color:var(--gold);letter-spacing:1px}
+.card-price{font-family:'El Messiri';color:var(--cream);font-weight:700;font-size:1.15rem;white-space:nowrap}
+.card-price small{color:var(--cream-dim);font-size:.75rem;font-weight:400}
+
+/* ===== ليه نوبة ===== */
+.why{padding:120px 0;background:linear-gradient(180deg,#1a0f0a,#221309)}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.feat{text-align:center;padding:38px 22px;border-radius:20px;
+  background:rgba(41,23,16,.5);border:1px solid rgba(201,149,74,.14);transition:.5s var(--ease)}
+.feat:hover{background:rgba(41,23,16,.85);border-color:rgba(201,149,74,.4);transform:translateY(-8px)}
+.feat-icon{width:72px;height:72px;margin:0 auto 22px;border-radius:50%;
+  display:grid;place-items:center;border:1px solid var(--gold);
+  background:radial-gradient(circle,rgba(201,149,74,.18),transparent);transition:.5s}
+.feat:hover .feat-icon{box-shadow:0 0 30px var(--gold-glow)}
+.feat-icon svg{width:34px;height:34px;stroke:var(--gold-bright);fill:none;stroke-width:1.5}
+.feat h3{font-size:1.2rem;color:var(--cream);margin-bottom:10px}
+.feat p{color:var(--cream-dim);font-size:.95rem}
+
+/* ===== تجربة حسية ===== */
+.taste{padding:130px 0;background:#1a0f0a;text-align:center;position:relative;overflow:hidden}
+.taste-bg{position:absolute;inset:0;z-index:0;background-image:url("Three_coffee_cups_ingredients_202606200413.jpeg");
+  background-size:cover;background-position:center;opacity:.14;filter:saturate(1.1)}
+.taste-bg::after{content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 50%,transparent,#1a0f0a 75%)}
+.taste .wrap{position:relative;z-index:2}
+.taste-ring{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1;
+  width:600px;height:600px;border:1px solid rgba(201,149,74,.12);border-radius:50%}
+.taste-ring::before{content:'';position:absolute;inset:60px;border:1px solid rgba(201,149,74,.08);border-radius:50%}
+.notes{display:flex;justify-content:center;gap:50px;flex-wrap:wrap;margin-top:50px}
+.note{display:flex;flex-direction:column;align-items:center;gap:14px;min-width:140px}
+.note .pct{font-family:'El Messiri';font-size:2.6rem;color:var(--gold-bright)}
+.note .bar{width:4px;height:90px;background:rgba(201,149,74,.15);border-radius:4px;position:relative;overflow:hidden}
+.note .bar i{position:absolute;bottom:0;left:0;width:100%;background:linear-gradient(180deg,var(--gold-bright),var(--roast));
+  height:0;transition:1.4s var(--ease)}
+.note.in .bar i{height:var(--h)}
+.note span{color:var(--cream-dim);font-size:1rem}
+
+/* ===== الآراء ===== */
+.reviews{padding:120px 0;background:linear-gradient(180deg,#1a0f0a,#20120b)}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.review{background:linear-gradient(160deg,#291710,#1d110a);border:1px solid rgba(201,149,74,.16);
+  border-radius:20px;padding:36px 30px;transition:.5s var(--ease);position:relative}
+.review:hover{transform:translateY(-8px);border-color:rgba(201,149,74,.38)}
+.review .quote{font-family:'Amiri';font-size:4rem;color:rgba(201,149,74,.25);line-height:.6;height:30px}
+.stars{color:var(--gold-bright);letter-spacing:3px;margin:14px 0 18px;font-size:1.1rem}
+.review p{color:var(--cream);font-family:'Amiri';font-size:1.08rem;margin-bottom:24px}
+.reviewer{display:flex;align-items:center;gap:14px;border-top:1px solid rgba(201,149,74,.15);padding-top:18px}
+.reviewer .av{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--roast));
+  display:grid;place-items:center;font-family:'El Messiri';color:#241008;font-weight:700}
+.reviewer b{color:var(--cream);display:block;font-size:1rem}
+.reviewer small{color:var(--cream-dim)}
+
+/* ===== الطلب والعرض ===== */
+.order{padding:130px 0;background:radial-gradient(800px 500px at 50% 0%,rgba(92,58,33,.5),transparent),#1a0f0a}
+.order-card{max-width:720px;margin:0 auto;text-align:center;padding:60px 40px;border-radius:28px;
+  background:linear-gradient(160deg,#2a1810,#1c1009);border:1px solid rgba(201,149,74,.3);
+  box-shadow:var(--shadow-warm);position:relative;overflow:hidden}
+.order-card::before{content:'';position:absolute;top:-1px;left:0;right:0;height:1px;background:var(--line-gold)}
+.badge{display:inline-block;background:rgba(201,149,74,.15);color:var(--gold-bright);
+  padding:8px 22px;border-radius:50px;font-size:.85rem;letter-spacing:3px;
+  border:1px solid rgba(201,149,74,.3);margin-bottom:24px}
+.order-card h2{font-size:clamp(2rem,4vw,2.8rem);color:var(--cream);margin-bottom:16px}
+.price{display:flex;align-items:center;justify-content:center;gap:18px;margin:30px 0}
+.price .now{font-family:'El Messiri';font-size:3.4rem;color:var(--gold-bright)}
+.price .was{font-size:1.4rem;color:var(--cream-dim);text-decoration:line-through;opacity:.6}
+.price .cur{font-size:1.2rem;color:var(--cream-dim)}
+.order-card p.note-txt{color:var(--cream-dim);font-family:'Amiri';margin-bottom:30px}
+.countdown{display:flex;justify-content:center;gap:14px;margin:8px 0 26px}
+.countdown .unit{background:rgba(20,11,7,.6);border:1px solid rgba(201,149,74,.25);
+  border-radius:14px;padding:14px 18px;min-width:74px}
+.countdown .unit b{display:block;font-family:'El Messiri';font-size:2rem;color:var(--gold-bright);
+  line-height:1;font-variant-numeric:tabular-nums}
+.countdown .unit small{color:var(--cream-dim);font-size:.75rem;letter-spacing:1px}
+
+/* ===== شريط سينمائي بصورة الحبوب ===== */
+.beans-banner{position:relative;height:340px;overflow:hidden;display:grid;place-items:center;text-align:center;z-index:2}
+.beans-banner .bg{position:absolute;inset:0;background-image:url("Dark_roasted_coffee_beans_on_202606200413.jpeg");
+  background-size:cover;background-position:center;transform:scale(1.05)}
+.beans-banner::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,#1a0f0a,rgba(26,15,10,.55) 50%,#1a0f0a)}
+.beans-banner .inner{position:relative;z-index:2;max-width:680px;padding:0 24px}
+.beans-banner h2{font-size:clamp(1.8rem,4vw,2.8rem);color:var(--cream);margin-bottom:14px}
+.beans-banner p{color:var(--cream-dim);font-family:'Amiri';font-size:1.15rem}
+
+/* ===== Footer ===== */
+footer{background:#140b07;padding:80px 0 36px;border-top:1px solid rgba(201,149,74,.18);position:relative}
+footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--line-gold);opacity:.5}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px;margin-bottom:50px}
+.foot-brand .logo{font-size:2rem;margin-bottom:18px}
+.foot-brand p{color:var(--cream-dim);font-family:'Amiri';max-width:320px}
+.foot-col h4{color:var(--gold-bright);font-family:'El Messiri';margin-bottom:20px;font-size:1.1rem}
+.foot-col a{display:block;color:var(--cream-dim);text-decoration:none;margin-bottom:12px;transition:.3s}
+.foot-col a:hover{color:var(--gold-bright);padding-inline-start:6px}
+.socials{display:flex;gap:14px;margin-top:8px}
+.socials a{width:42px;height:42px;border-radius:50%;border:1px solid rgba(201,149,74,.3);
+  display:grid;place-items:center;transition:.4s}
+.socials a:hover{background:var(--gold);border-color:var(--gold);transform:translateY(-4px)}
+.socials a:hover svg{stroke:#241008}
+.socials svg{width:18px;height:18px;stroke:var(--gold-bright);fill:none;stroke-width:1.6}
+.foot-bottom{text-align:center;padding-top:30px;border-top:1px solid rgba(201,149,74,.12);
+  color:var(--cream-dim);font-size:.9rem}
+
+/* ===== Modal ===== */
+.modal-overlay{position:fixed;inset:0;z-index:100;background:rgba(10,6,4,.85);
+  backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;
+  padding:20px;opacity:0;visibility:hidden;transition:.4s var(--ease)}
+.modal-overlay.open{opacity:1;visibility:visible}
+.modal{background:linear-gradient(160deg,#2a1810,#1a0f0a);border:1px solid rgba(201,149,74,.3);
+  border-radius:24px;max-width:480px;width:100%;padding:46px 40px;position:relative;
+  transform:translateY(40px) scale(.96);transition:.5s var(--ease);box-shadow:var(--shadow-warm)}
+.modal-overlay.open .modal{transform:none}
+.modal-close{position:absolute;top:20px;left:20px;background:none;border:none;color:var(--cream-dim);
+  font-size:1.6rem;cursor:pointer;transition:.3s;line-height:1}
+.modal-close:hover{color:var(--gold-bright);transform:rotate(90deg)}
+.modal h3{font-size:1.8rem;color:var(--cream);margin-bottom:8px;text-align:center}
+.modal .sub{color:var(--cream-dim);text-align:center;margin-bottom:28px;font-family:'Amiri'}
+.field{margin-bottom:18px}
+.field label{display:block;color:var(--cream-dim);font-size:.9rem;margin-bottom:8px}
+.field input,.field select{width:100%;padding:14px 18px;border-radius:12px;
+  background:rgba(20,11,7,.7);border:1px solid rgba(201,149,74,.25);color:var(--cream);
+  font-family:'Tajawal';font-size:1rem;transition:.3s}
+.field input:focus,.field select:focus{outline:none;border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(201,149,74,.12)}
+.modal .btn{width:100%;margin-top:10px}
+.success{text-align:center;padding:20px 0}
+.success .check{width:80px;height:80px;margin:0 auto 24px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,149,74,.2),transparent);
+  border:2px solid var(--gold-bright);display:grid;place-items:center;
+  animation:pop .6s var(--ease)}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.success .check svg{width:40px;height:40px;stroke:var(--gold-bright);fill:none;stroke-width:2.5}
+.success h3{color:var(--gold-bright)}
+
+/* ===== زر علوي للأعلى ===== */
+.to-top{position:fixed;bottom:30px;left:30px;width:50px;height:50px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold-bright),var(--gold));border:none;cursor:pointer;
+  color:#241008;font-size:1.3rem;z-index:40;opacity:0;visibility:hidden;transition:.4s var(--ease);
+  box-shadow:0 10px 24px -6px var(--gold-glow)}
+.to-top.show{opacity:1;visibility:visible}
+.to-top:hover{transform:translateY(-4px)}
+
+/* ===== Responsive ===== */
+@media(max-width:900px){
+  .hero-grid,.story-grid{grid-template-columns:1fr;gap:40px}
+  .hero-visual{order:-1}
+  .cards,.review-grid{grid-template-columns:1fr}
+  .features{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr;gap:36px}
+  .nav-links{display:none;position:absolute;top:100%;right:0;left:0;flex-direction:column;
+    gap:0;background:rgba(20,11,7,.97);backdrop-filter:blur(14px);padding:10px 24px;
+    border-top:1px solid rgba(201,149,74,.2)}
+  .nav-links.show{display:flex}
+  .nav-links li{padding:14px 0;border-bottom:1px solid rgba(201,149,74,.08)}
+  .menu-btn{display:block}
+  .taste-ring{width:400px;height:400px}
+}
+@media(max-width:520px){
+  .features{grid-template-columns:1fr}
+  .notes{gap:30px}
+  .hero{padding:100px 0 60px}
+  .order-card{padding:40px 24px}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+<canvas id="particles"></canvas>
+<div class="grain"></div>
+<div class="vignette"></div>
+
+<!-- ===== الهيدر ===== -->
+<header id="header">
+  <div class="wrap nav">
+    <a href="#" class="logo"><span class="dot"></span> نَوبة</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#story">القصة</a></li>
+      <li><a href="#flavors">النكهات</a></li>
+      <li><a href="#why">ليه نَوبة</a></li>
+      <li><a href="#reviews">الآراء</a></li>
+      <li><a href="#order">اطلب الآن</a></li>
+    </ul>
+    <button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <span class="eyebrow">قهوة عربية مختصة · محمّصة بحرفية</span>
+        <h1>
+          <span class="word" style="animation-delay:.1s">في</span>
+          <span class="word" style="animation-delay:.25s">كل</span>
+          <span class="word gold" style="animation-delay:.4s">فنجان</span><br>
+          <span class="word" style="animation-delay:.55s">...</span>
+          <span class="word gold" style="animation-delay:.7s">حكاية</span>
+        </h1>
+        <p class="lead">نَوبة ليست مجرد قهوة، بل لحظةٌ تأخذك إلى عالمٍ آخر — حيث يلتقي عمق التحميص بدفء الفنجان، وتنبعث الرائحة كأنها همسٌ من بلاد القهوة.</p>
+        <div class="hero-cta">
+          <button class="btn btn-gold" data-order>اطلب الآن</button>
+          <a href="#story" class="btn btn-ghost">اكتشف القصة</a>
+        </div>
+        <div class="hero-meta">
+          <div class="m"><b>+12</b><small>دولة منشأ مختارة</small></div>
+          <div class="sepv"></div>
+          <div class="m"><b>طازج</b><small>تحميص بعد الطلب</small></div>
+          <div class="sepv"></div>
+          <div class="m"><b>4.9★</b><small>تقييم العملاء</small></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="cup-glow"></div>
+        <div class="cup-ring"></div>
+        <div class="steam" id="heroSteam"></div>
+        <img class="cup-img" src="كيس_قهوة_فاخر_شعار_ذهبي_202606200413.jpeg" alt="كيس قهوة نَوبة">
+        <div class="cup-badge b1"><span class="ic">☕</span><div><b>محمّص اليوم</b><small>طازج 100%</small></div></div>
+        <div class="cup-badge b2"><span class="ic">✦</span><div><b>حبوب مختصة</b><small>درجة 84+</small></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><div class="mouse"><i></i></div><small>مرّر للأسفل</small></div>
+</section>
+
+<!-- ===== شريط الثقة المتحرك ===== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>تحميص حرفي يومي</span><span>حبوب مختصة مختارة</span><span>شحن سريع لكل المدن</span>
+    <span>تغليف فاخر يحفظ الطزاجة</span><span>ضمان استرجاع</span><span>عطرٌ من عالمٍ آخر</span>
+    <span>تحميص حرفي يومي</span><span>حبوب مختصة مختارة</span><span>شحن سريع لكل المدن</span>
+    <span>تغليف فاخر يحفظ الطزاجة</span><span>ضمان استرجاع</span><span>عطرٌ من عالمٍ آخر</span>
+  </div>
+</div>
+
+<!-- ===== القصة ===== -->
+<section class="story" id="story">
+  <div class="wrap story-grid">
+    <div class="reveal">
+      <span class="eyebrow">رحلة الحبّة</span>
+      <h2>من المرتفعات البعيدة... إلى فنجانك</h2>
+      <p>تبدأ الحكاية في المرتفعات الباردة، حيث تنضج حبّة القهوة على مهلٍ تحت شمسٍ حانية. نختار من بين آلاف الحبوب أنقاها، ثم نمنحها وقتها في التحميص — لا نتعجّلها، فالفخامة لا تُولد على عجل.</p>
+      <p class="amiri">"القهوة الحقيقية صبرٌ مُحمّص، ودفءٌ يُسكب في فنجان." — نَوبة</p>
+      <p>كل حبّةٍ تحمل بصمة أرضها، وكل تحميصةٍ تُكتب بيد حِرفيٍّ يعرف متى تتوقف النار. هكذا تصل إليك نَوبة: طازجةً، صادقةً، وكأنها سُكبت للتو من قلب الحكاية.</p>
+    </div>
+    <div class="story-img reveal d1">
+      <img src="حبوب_قهوة_تنسكب_من_محمصة_202606200413.jpeg" alt="تحميص حرفي">
+    </div>
+  </div>
+</section>
+
+<!-- ===== النكهات ===== -->
+<section class="flavors" id="flavors">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">ثلاث نَوبات</span>
+      <h2>لكل وقتٍ نَوبته</h2>
+      <p>اخترنا لك ثلاث تجارب، كلٌّ منها يحمل مزاجه الخاص وحكايته في الفنجان.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <span class="card-num">١</span>
+        <div class="card-img"><img src="Morning_coffee_cup_with_steam_202606200413.jpeg" alt="نَوبة الصباح"></div>
+        <div class="card-body">
+          <h3>نَوبة الصباح</h3>
+          <p class="amiri">انطلاقةٌ مشرقة بحموضةٍ خفيفة تُوقظ الحواس، يتبعها دفءٌ من حبوبٍ أفريقية مختارة. فنجانٌ يفتح يومك على اتساعه.</p>
+          <div class="card-foot">
+            <span class="card-tag">زهري · فاكهي</span>
+            <span class="card-price">79 <small>ر.س</small></span>
+          </div>
+        </div>
+      </div>
+      <div class="card reveal d1">
+        <span class="card-num">٢</span>
+        <div class="card-img"><img src="Dark_quiet_evening_coffee_scene_202606200413.jpeg" alt="نَوبة المساء"></div>
+        <div class="card-body">
+          <h3>نَوبة المساء</h3>
+          <p class="amiri">عمقٌ داكنٌ يلفّك كغروبٍ هادئ، بنكهات الشوكولاتة الداكنة والكراميل المحروق. قهوةٌ للتأمّل وحديث الليل الطويل.</p>
+          <div class="card-foot">
+            <span class="card-tag">شوكولاتة · كراميل</span>
+            <span class="card-price">85 <small>ر.س</small></span>
+          </div>
+        </div>
+      </div>
+      <div class="card reveal d2">
+        <span class="card-num">٣</span>
+        <div class="card-img"><img src="Arabic_hospitality_coffee_pouring_202606200413.jpeg" alt="نَوبة الضيافة"></div>
+        <div class="card-body">
+          <h3>نَوبة الضيافة</h3>
+          <p class="amiri">قهوةٌ عربية أصيلة بلمسة هيل ولونٍ ذهبي، تُسكب للضيوف فتفتح القلوب قبل الفناجين. كرمٌ في كل رشفة.</p>
+          <div class="card-foot">
+            <span class="card-tag">هيل · زعفران</span>
+            <span class="card-price">89 <small>ر.س</small></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ليه نوبة ===== -->
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">لماذا نَوبة</span>
+      <h2>فخامةٌ في كل تفصيلة</h2>
+      <p>أربعة وعودٍ نلتزم بها في كل كيسٍ يصل إليك.</p>
+    </div>
+    <div class="features">
+      <div class="feat reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8 6 8 10 12 14c4-4 4-8 0-12z"/><path d="M5 13c-2 3-2 6 1 8 3-1 4-4 3-7"/><path d="M19 13c2 3 2 6-1 8-3-1-4-4-3-7"/></svg></div>
+        <h3>حبوب مختارة</h3>
+        <p>نختار يدوياً أجود الحبوب من مزارعَ موثوقة حول العالم.</p>
+      </div>
+      <div class="feat reveal d1">
+        <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M6 16c0-4 2-6 6-6s6 2 6 6"/><path d="M12 4v3"/><path d="M9 5l1 2M15 5l-1 2"/></svg></div>
+        <h3>تحميص حرفي</h3>
+        <p>تحميصٌ بإشرافٍ بشري دقيق يستخرج أعمق النكهات.</p>
+      </div>
+      <div class="feat reveal d2">
+        <div class="feat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>طازجة دائماً</h3>
+        <p>نحمّص بعد الطلب لتصلك بكامل عطرها ونضارتها.</p>
+      </div>
+      <div class="feat reveal d3">
+        <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div>
+        <h3>تغليف فاخر</h3>
+        <p>عبوةٌ أنيقة تحفظ الطزاجة وتليق بهديةٍ راقية.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== تجربة حسية ===== -->
+<section class="taste">
+  <div class="taste-bg"></div>
+  <div class="taste-ring"></div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">ملمح النكهة</span>
+      <h2>اقرأ الفنجان قبل أن ترشفه</h2>
+      <p>لوحةٌ حسية متوازنة، حيث يتراقص العمق مع الحلاوة على حافة حموضةٍ ناعمة.</p>
+    </div>
+    <div class="notes">
+      <div class="note reveal" style="--h:85%"><span class="pct">85</span><div class="bar"><i></i></div><span>شوكولاتة داكنة</span></div>
+      <div class="note reveal d1" style="--h:70%"><span class="pct">70</span><div class="bar"><i></i></div><span>كراميل دافئ</span></div>
+      <div class="note reveal d2" style="--h:45%"><span class="pct">45</span><div class="bar"><i></i></div><span>حموضة خفيفة</span></div>
+      <div class="note reveal d3" style="--h:60%"><span class="pct">60</span><div class="bar"><i></i></div><span>لمسة مكسّرات</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== الآراء ===== -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">قالوا عن نَوبة</span>
+      <h2>رشفاتٌ تركت أثراً</h2>
+    </div>
+    <div class="review-grid">
+      <div class="review reveal">
+        <div class="quote amiri">"</div>
+        <div class="stars">★★★★★</div>
+        <p>أول رشفة شعرت أنني في مقهى فاخر في إسطنبول. العطر وحده يستحق التجربة، والطعم فاق توقعاتي بكثير.</p>
+        <div class="reviewer"><div class="av">ل</div><div><b>ليان الشهري</b><small>عميلة دائمة</small></div></div>
+      </div>
+      <div class="review reveal d1">
+        <div class="quote amiri">"</div>
+        <div class="stars">★★★★★</div>
+        <p>نَوبة المساء أصبحت طقسي اليومي. عمقٌ وكراميل ودفء... قهوة تُشعرك أنها صُنعت بحب فعلاً.</p>
+        <div class="reviewer"><div class="av">ف</div><div><b>فهد العتيبي</b><small>عاشق قهوة</small></div></div>
+      </div>
+      <div class="review reveal d2">
+        <div class="quote amiri">"</div>
+        <div class="stars">★★★★★</div>
+        <p>قدّمت نَوبة الضيافة لضيوفي فسألوني عنها جميعاً. التغليف وحده تحفة، فما بالك بالمذاق!</p>
+        <div class="reviewer"><div class="av">ر</div><div><b>ريم القحطاني</b><small>مضيفة</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== شريط الحبوب السينمائي ===== -->
+<section class="beans-banner reveal">
+  <div class="bg"></div>
+  <div class="inner">
+    <span class="eyebrow">طازجة كل يوم</span>
+    <h2>عطرٌ يرتفع... قبل أن ترشف</h2>
+    <p>نحمّص حبوبنا بعد طلبك مباشرة، لتصلك بكامل عطرها كأنها خرجت للتو من النار.</p>
+  </div>
+</section>
+
+<!-- ===== الطلب والعرض ===== -->
+<section class="order" id="order">
+  <div class="wrap">
+    <div class="order-card reveal">
+      <span class="badge">عرض الإطلاق · لفترة محدودة</span>
+      <h2>اطلب نَوبتك الآن</h2>
+      <p class="note-txt amiri">كيس 250غ من القهوة المختصة، محمّص طازجاً بعد طلبك، يصلك بكامل عطره.</p>
+      <div class="countdown" id="countdown">
+        <div class="unit"><b id="cd-h">00</b><small>ساعة</small></div>
+        <div class="unit"><b id="cd-m">00</b><small>دقيقة</small></div>
+        <div class="unit"><b id="cd-s">00</b><small>ثانية</small></div>
+      </div>
+      <div class="price">
+        <span class="now">79</span>
+        <span class="cur">ر.س</span>
+        <span class="was">110 ر.س</span>
+      </div>
+      <button class="btn btn-gold" data-order style="padding:18px 50px;font-size:1.1rem">اطلب نَوبتك الآن</button>
+      <p class="note-txt amiri" style="margin:24px 0 0;font-size:.95rem">شحن مجاني للطلبات فوق 150 ر.س · ضمان استرجاع</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#" class="logo"><span class="dot"></span> نَوبة</a>
+        <p class="amiri">قهوة عربية مختصة، محمّصة بحرفية ودفء. نُسكب لك حكايةً في كل فنجان.</p>
+        <div class="socials">
+          <a href="#" aria-label="انستغرام"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="var(--gold-bright)"/></svg></a>
+          <a href="#" aria-label="تويتر"><svg viewBox="0 0 24 24"><path d="M22 5c-.7.3-1.5.6-2.3.7.8-.5 1.5-1.3 1.8-2.3-.8.5-1.7.8-2.6 1A4 4 0 0011.5 8c0 .3 0 .6.1.9A11.4 11.4 0 013 4.8a4 4 0 001.2 5.3c-.6 0-1.2-.2-1.7-.5v.1a4 4 0 003.2 3.9c-.5.1-1 .2-1.6.1a4 4 0 003.7 2.8A8 8 0 012 18.6 11.3 11.3 0 008.1 20c7.3 0 11.3-6 11.3-11.3v-.5A8 8 0 0022 5z"/></svg></a>
+          <a href="#" aria-label="سناب شات"><svg viewBox="0 0 24 24"><path d="M12 3c2.8 0 4 2 4 4.5 0 1 0 2 .3 2.7.4.8 1.7.6 2.2 1 .3.3 0 .8-.5 1.1-.6.3-1.6.5-1.8 1-.2.5.4 1.3 1 2 .5.5 1.2 1 1 1.5-.2.6-1.3.4-2 .7-.5.2-.5 1-.9 1.3-.4.3-1.2-.1-2.1.1-.8.2-1.4 1.1-2.2 1.1s-1.4-.9-2.2-1.1c-.9-.2-1.7.2-2.1-.1-.4-.3-.4-1.1-.9-1.3-.7-.3-1.8-.1-2-.7-.2-.5.5-1 1-1.5.6-.7 1.2-1.5 1-2-.2-.5-1.2-.7-1.8-1-.5-.3-.8-.8-.5-1.1.5-.4 1.8-.2 2.2-1 .3-.7.3-1.7.3-2.7C8 5 9.2 3 12 3z"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>استكشف</h4>
+        <a href="#story">قصتنا</a>
+        <a href="#flavors">النكهات</a>
+        <a href="#why">لماذا نَوبة</a>
+        <a href="#reviews">آراء العملاء</a>
+      </div>
+      <div class="foot-col">
+        <h4>تواصل</h4>
+        <a href="#">اتصل بنا</a>
+        <a href="#">الأسئلة الشائعة</a>
+        <a href="#">سياسة الشحن</a>
+        <a href="#">الاسترجاع والضمان</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="divider" style="margin-bottom:24px"></div>
+      © 2026 نَوبة — جميع الحقوق محفوظة · صُنع بدفءٍ ورائحة قهوة
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="للأعلى">↑</button>
+
+<!-- ===== Modal الطلب ===== -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="إغلاق">×</button>
+    <div id="formStep">
+      <h3>اطلب نَوبتك</h3>
+      <p class="sub amiri">املأ بياناتك وسنحمّص لك قهوتك طازجة</p>
+      <form id="orderForm">
+        <div class="field">
+          <label>الاسم الكامل</label>
+          <input type="text" required placeholder="اكتب اسمك">
+        </div>
+        <div class="field">
+          <label>رقم الجوال</label>
+          <input type="tel" required placeholder="05xxxxxxxx">
+        </div>
+        <div class="field">
+          <label>اختر نَوبتك</label>
+          <select required>
+            <option value="">— اختر —</option>
+            <option>نَوبة الصباح</option>
+            <option>نَوبة المساء</option>
+            <option>نَوبة الضيافة</option>
+            <option>تشكيلة كاملة (الثلاثة)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>العنوان</label>
+          <input type="text" required placeholder="المدينة، الحي">
+        </div>
+        <button type="submit" class="btn btn-gold">تأكيد الطلب</button>
+      </form>
+    </div>
+    <div id="successStep" class="success" style="display:none">
+      <div class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+      <h3>تم استلام طلبك!</h3>
+      <p class="sub amiri">شكراً لثقتك بنَوبة. سنتواصل معك قريباً لتأكيد طلبك وتحميص قهوتك طازجة. دفئٌ في الطريق إليك ☕</p>
+      <button class="btn btn-ghost" id="successClose" style="width:100%;margin-top:10px">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== الهيدر عند التمرير =====
+const header=document.getElementById('header');
+const toTop=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  header.classList.toggle('scrolled',y>40);
+  toTop.classList.toggle('show',y>600);
+});
+
+// ===== قائمة الموبايل =====
+const menuBtn=document.getElementById('menuBtn');
+const navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>navLinks.classList.toggle('show'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('show')));
+
+// ===== زر للأعلى =====
+toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+// ===== Intersection Observer للظهور =====
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:.18});
+document.querySelectorAll('.reveal,.note').forEach(el=>io.observe(el));
+
+// ===== بخار الهيرو =====
+const steam=document.getElementById('heroSteam');
+for(let i=0;i<7;i++){
+  const s=document.createElement('span');
+  s.style.left=(20+i*10)+'%';
+  s.style.animationDelay=(i*0.6)+'s';
+  s.style.animationDuration=(3.5+Math.random()*2)+'s';
+  steam.appendChild(s);
+}
+
+// ===== الجزيئات الذهبية =====
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+let W,H,particles=[];
+function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight;}
+resize();addEventListener('resize',resize);
+function makeParticles(){
+  particles=[];
+  const n=Math.min(70,Math.floor(W/22));
+  for(let i=0;i<n;i++){
+    particles.push({
+      x:Math.random()*W,y:Math.random()*H,
+      r:Math.random()*2.2+.5,
+      sy:Math.random()*.4+.15,
+      sx:(Math.random()-.5)*.25,
+      a:Math.random()*.5+.2,
+      tw:Math.random()*0.02+.005,tp:Math.random()*6
+    });
+  }
+}
+makeParticles();
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  particles.forEach(p=>{
+    p.y-=p.sy;p.x+=p.sx;p.tp+=p.tw;
+    if(p.y<-10){p.y=H+10;p.x=Math.random()*W;}
+    if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;
+    const flick=p.a*(0.6+0.4*Math.sin(p.tp));
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(212,162,86,${flick})`;
+    ctx.shadowBlur=8;ctx.shadowColor='rgba(212,162,86,.6)';
+    ctx.fill();
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+
+// ===== Parallax خفيف (على الحاوية حتى لا يتعارض مع float) =====
+const heroVisual=document.querySelector('.hero-visual');
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  if(heroVisual&&y<900)heroVisual.style.transform=`translateY(${y*0.06}px)`;
+});
+
+// ===== العداد التنازلي للعرض =====
+(function(){
+  const end=Date.now()+ (5*3600+42*60)*1000; // ~5 ساعات و42 دقيقة
+  const h=document.getElementById('cd-h'),m=document.getElementById('cd-m'),s=document.getElementById('cd-s');
+  const p=n=>String(n).padStart(2,'0');
+  function tick(){
+    let d=Math.max(0,Math.floor((end-Date.now())/1000));
+    h.textContent=p(Math.floor(d/3600));
+    m.textContent=p(Math.floor(d%3600/60));
+    s.textContent=p(d%60);
+  }
+  tick();setInterval(tick,1000);
+})();
+
+// ===== Modal =====
+const modal=document.getElementById('modal');
+const formStep=document.getElementById('formStep');
+const successStep=document.getElementById('successStep');
+function openModal(){modal.classList.add('open');document.body.style.overflow='hidden';
+  formStep.style.display='block';successStep.style.display='none';}
+function closeModal(){modal.classList.remove('open');document.body.style.overflow='';}
+document.querySelectorAll('[data-order]').forEach(b=>b.addEventListener('click',openModal));
+document.getElementById('modalClose').addEventListener('click',closeModal);
+document.getElementById('successClose').addEventListener('click',closeModal);
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+document.getElementById('orderForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  formStep.style.display='none';
+  successStep.style.display='block';
+});
+</script>
+</body>
+</html>
